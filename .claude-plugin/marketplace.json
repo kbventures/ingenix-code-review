@@ -10,7 +10,7 @@
       "name": "code-review-kit",
       "source": "./",
       "description": "Code review for AI-written apps: a check on every change, a weekly whole-app review, and architecture advice.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }

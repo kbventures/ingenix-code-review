@@ -71,6 +71,7 @@ Run all applicable skills in parallel. Wait for all to complete before Step 5.
 **Always run:**
 - `code-review-kit:error-contract-auditor` — error handling, silent failures, catch blocks
 - `code-review-kit:test-gap-auditor` — coverage gaps, behavioral test quality
+- `code-review-kit:scattered-rules diff` — does the diff add or change a rule that is also decided elsewhere (hours, limits, who may, status, server asks, money)? With `docs/rules-register.md`: rule decided outside its listed home, or a new rule not listed? Write to `code-review/{DATE}/scattered-rules.md`
 
 **Run if `.ts` / `.tsx` files with new types or interfaces changed:**
 - `code-review-kit:typescript-auditor` — unsafe assertions, weak types
@@ -101,6 +102,9 @@ Scope: {what was reviewed}
 {findings}
 
 ### Test Coverage
+{findings}
+
+### Scattered Rules
 {findings}
 
 ### Type Design

@@ -2,11 +2,12 @@
 
 AI writes code fast. The mistakes pile up quietly. This kit is the review system we run on client apps at [Ingenix Online](https://ingenix.online), free to use.
 
-It does three jobs:
+It does four jobs:
 
 1. **Checks every change before it ships.** It finds bugs and checks the change against 15 architecture rules.
 2. **Checks the whole app once a week.** It reads every file, double-checks each problem so you don't chase false alarms, and tracks what got fixed since last week.
-3. **Tells you how your app should be structured.** It names the structure you have, flags "god files" (one file doing far too much), and recommends a simple structure for each part of your app.
+3. **Finds the same business rule written in several places.** Hours, limits, who may do what, prices: when two copies disagree, a customer sees the wrong result. It ranks the copies that disagree first and names the one place that should own each rule.
+4. **Tells you how your app should be structured.** It names the structure you have, flags "god files" (one file doing far too much), and recommends a simple structure for each part of your app.
 
 Full write-up: [How We Review AI-Written Code](https://ingenix.online/blog/how-we-review-ai-written-code).
 
@@ -27,6 +28,8 @@ In Claude Code, run:
 | Weekly health check of the whole app | `/code-review-kit:full-review-weekly` |
 | "Where should this new code go?" | `/code-review-kit:modular-monolith-arch` |
 | One big file needs splitting | `/code-review-kit:refactor-slicer` |
+| "Is this rule decided in more than one place?" | `/code-review-kit:scattered-rules` |
+| Monthly check against the Twelve-Factor App rules | `/code-review-kit:twelve-factor-audit` |
 
 Reports are saved under `code-review/` in your project.
 
@@ -39,8 +42,8 @@ If your project's `CLAUDE.md` has its own "Architecture Rules" section, the revi
 ## What's inside
 
 **Main reviews**
-- `pr-review` — every change: bug pass, architecture pass, specialist passes, one report, writes missing tests
-- `full-review-weekly` — whole app: tool checks, every file, verify pass, specialists, follow-up, pattern tally, architecture fit
+- `pr-review` — every change: bug pass, architecture pass, specialist passes (including a scattered-rules check on the diff), one report, writes missing tests
+- `full-review-weekly` — whole app: tool checks, every file, verify pass, specialists, scattered rules, a monthly twelve-factor check, follow-up, pattern tally with new-rule advice, architecture fit
 
 **Passes they call**
 - `bug-review` — bugs, regressions, test gaps
@@ -52,6 +55,8 @@ If your project's `CLAUDE.md` has its own "Architecture Rules" section, the revi
 - `api-contract-auditor`, `json-boundary-auditor`, `nullability-auditor`, `db-mapper-auditor`
 - `db-schema-auditor`, `ddd-auditor`, `dead-code-and-drift-auditor`
 - `modular-monolith-arch`, `refactor-slicer`
+- `scattered-rules` — one business rule, one home; finds copies that drift apart
+- `twelve-factor-audit` — grades the app against the 12 Twelve-Factor rules, flags what got worse
 
 Built for TypeScript / Next.js apps with a SQL database. Most checks work on any JavaScript or TypeScript web app.
 

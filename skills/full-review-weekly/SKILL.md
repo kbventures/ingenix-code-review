@@ -35,7 +35,7 @@ severity | category | file:line | issue | fix
 ```
 
 - severity: `critical` / `important` / `minor`
-- category (fixed list, no new names): `correctness`, `security`, `ownership`, `locking`, `validation`, `error-handling`, `type-safety`, `nullability`, `boundary-leak`, `module-borders`, `query-safety`, `scale`, `migration-safety`, `dead-code`, `test-gap`, `simplification`
+- category (fixed list, no new names): `correctness`, `security`, `ownership`, `locking`, `validation`, `error-handling`, `type-safety`, `nullability`, `boundary-leak`, `module-borders`, `query-safety`, `scale`, `migration-safety`, `dead-code`, `scattered-rule`, `test-gap`, `simplification`, `operations`
 - No raw code dumps. Return to main thread: `<file path> | crit n | imp n | minor n`.
 
 ## Phase 0 — preflight + tool checks
@@ -59,6 +59,8 @@ severity | category | file:line | issue | fix
 - [ ] arch-fit
 - [ ] boundaries
 - [ ] types-tests-dead
+- [ ] scattered-rules
+- [ ] twelve-factor (monthly)
 - [ ] followup
 - [ ] summary
 - [ ] tally
@@ -103,6 +105,7 @@ Rules: the "Architecture Rules" section of the project CLAUDE.md, else load the 
 Check every file against ALL 15 rules. Name the rule in the issue: "R12: ...".
 Rule 12: every UPDATE/DELETE has a user_id ownership predicate.
 Rule 13: read-then-write runs in a transaction with FOR UPDATE.
+Rule 14: outside code imports a module only through its front door file (type-only imports fine); browser files import no module code.
 Rule 15: a workflow never re-exports a queries save raw; each save runs the module's rules first (reads may pass through).
 If docs/system-map/frontend-map.md exists, check UI files against its Pattern section.
 Write to code-review/weekly-{DATE}/{name}.arch.md.
@@ -132,6 +135,8 @@ Each = one general-purpose subagent. Tell it to load the named skill with the Sk
 | arch-fit | no skill; see "arch-fit" below. Uses `code-review-kit:modular-monolith-arch` ladder, points god files to `code-review-kit:refactor-slicer` | `arch-fit.md` |
 | boundaries | `code-review-kit:api-contract-auditor`, `code-review-kit:json-boundary-auditor`, `code-review-kit:nullability-auditor`, `code-review-kit:db-mapper-auditor`, `code-review-kit:error-contract-auditor` — one subagent each, one section each | `boundaries.md` |
 | types-tests-dead | `code-review-kit:typescript-auditor`, `code-review-kit:test-gap-auditor` (tests in `tests/` or `*.test.ts`), `code-review-kit:dead-code-and-drift-auditor` — one subagent each | `types-tests-dead.md` |
+| scattered-rules | `code-review-kit:scattered-rules` (whole app + any companion repo, such as a browser extension) — business questions answered in more than one place; copies that disagree first. Checks code against `docs/rules-register.md` and the register against code; no register → writes `rules-register.draft.md` in run dir | `scattered-rules.md` |
+| twelve-factor | `code-review-kit:twelve-factor-audit`. Monthly: newest `code-review/*/twelve-factor-audit.md` under 28 days old → write "skipped, last run {date}", tick. Else run it; it also writes its own full report | `twelve-factor.md` |
 
 Multi-subagent lines: each subagent appends its own `## {skill}` section. Tick only when all sections exist.
 
@@ -203,6 +208,8 @@ Last run: fixed {n} | still open {n}
 ## Architecture fit
 ## Boundaries
 ## Types, tests, dead code
+## Scattered rules
+## Twelve-factor
 ## Follow-up
 {one short block each, from the phase files}
 
